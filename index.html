@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="智创 Studio，为小微企业提供品牌展示网站、商品视觉设计与AI辅助数字化服务。">
+  <title>智创 Studio｜让好生意拥有更好的数字形象</title>
+  <style>
+    :root {
+      --ink: #14243a;
+      --muted: #64748b;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --green: #2878f0;
+      --lime: #18b89a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(246, 247, 243, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      z-index: 5
+    }
+
+        .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(40, 120, 240, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(40, 120, 240, 0.28);
+      opacity: 1;
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .button.light {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(24, 184, 154, 0.16);
+    }
+
+    .contact .button {
+      background: var(--lime);
+      color: var(--ink);
+      white-space: nowrap;
+      margin-top: 22px;
+    }
+    nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 21px
+    }
+
+    .brand span {
+      color: var(--green)
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 25px;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .navlinks a:hover {
+      color: var(--green)
+    }
+
+    .hero {
+      padding: 92px 0 75px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      align-items: center
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--green)
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      margin: 18px 0
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--green)
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 540px
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px
+    }
+
+    .textlink {
+      font-size: 14px;
+      font-weight: 650;
+      padding: 12px 8px
+    }
+
+    .hero-art {
+      min-height: 390px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #dce8d9, #a9c4b2);
+      padding: 25px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .art-window {
+      background: #fff;
+      border-radius: 17px;
+      padding: 18px;
+      box-shadow: 0 25px 65px #244b3624;
+      transform: rotate(2deg);
+      position: absolute;
+      inset: 45px 30px 42px 45px
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 20px
+    }
+
+    .dots i {
+      width: 7px;
+      height: 7px;
+      background: #d5ddd7;
+      border-radius: 50%
+    }
+
+    .mock-top {
+      height: 12px;
+      width: 40%;
+      background: #e8eee9;
+      border-radius: 8px;
+      margin-bottom: 26px
+    }
+
+    .mock-title {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 800;
+      max-width: 250px;
+      letter-spacing: -.04em
+    }
+
+    .mock-copy {
+      height: 7px;
+      width: 75%;
+      background: #e9eee9;
+      border-radius: 8px;
+      margin-top: 14px
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 28px
+    }
+
+    .mock-grid div {
+      height: 95px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #dbe9dc, #a9c6b0)
+    }
+
+    .mock-grid div:last-child {
+      background: linear-gradient(135deg, #f0e8d8, #d6b995)
+    }
+
+    section {
+      padding: 70px 0
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 28px
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -.045em;
+      line-height: 1.2;
+      margin: 8px 0
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 430px;
+      margin: 0
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 4px 18px rgba(20, 36, 58, 0.04);
+      transition: transform 0.25s ease,
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(20, 36, 58, 0.09);
+      border-color: var(--green);
+    }
+
+    .number {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: .1em
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin: 15px 0 8px
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .tag {
+      display: inline-block;
+      background: #edf3eb;
+      color: var(--green);
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 99px;
+      margin-top: 17px
+    }
+
+    .work {
+      background: #edf1eb
+    }
+
+    .projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+    .project {
+      background: var(--card);
+      border: 5px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(20, 36, 58, 0.05);
+      transition: transform 0.3s ease,
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(20, 36, 58, 0.12);
+      border-color: var(--green);
+    }
+
+    .visual {
+      height: 240px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e0ecff, #d5e8ff);
+    }
+
+    .visual.alt {
+      background: linear-gradient(135deg, #e5f2ff, #dce8f5);
+    }
+
+    .visual.third {
+      background: linear-gradient(135deg, #e0f5f2, #d7e9f5);
+    }
+
+    .mini-site {
+      background: #fff;
+      width: 78%;
+      height: 155px;
+      border-radius: 9px;
+      padding: 15px;
+      box-shadow: 0 14px 30px #00000012
+    }
+
+    .mini-line {
+      height: 6px;
+      background: #dfe8df;
+      border-radius: 6px;
+      width: 48%;
+      margin-bottom: 12px
+    }
+
+    .mini-heading {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      width: 75%
+    }
+
+    .mini-blocks {
+      display: flex;
+      gap: 7px;
+      margin-top: 15px
+    }
+
+    .mini-blocks span {
+      height: 45px;
+      flex: 1;
+      background: #c6d9c7;
+      border-radius: 5px
+    }
+
+    .project-info {
+    padding: 22px 24px 24px;
+  }
+
+  .project-info h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .project-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      margin: 14px 0 4px
+    }
+
+    .price small {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0
+    }
+
+    ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--green)
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 50px;
+      align-items: start
+    }
+
+    .about p {
+      color: var(--muted)
+    }
+
+    .contact {
+      background: var(--green);
+      color: white;
+      border-radius: 26px;
+      padding: 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px
+    }
+
+    .contact p {
+      color: #d4e1d8;
+      margin-bottom: 0
+    }
+
+    footer {
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    @media(max-width:760px) {
+      .navlinks {
+        display: none
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0 45px;
+        gap: 28px
+      }
+
+      .hero-art {
+        min-height: 300px
+      }
+
+      .cards,
+      .pricing {
+        grid-template-columns: 1fr
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .section-head {
+        display: block
+      }
+
+      .section-head p {
+        margin-top: 12px
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+
+      .contact {
+        display: block;
+        padding: 30px
+      }
+
+      section {
+        padding: 52px 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top">智创<span>Studio.</span></a>
+        <div class="navlinks"><a href="#services">服务</a><a href="#work">案例</a><a href="#pricing">价格</a><a
+            href="#about">关于</a></div>
+        <a class="button" href="#contact">预约咨询</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">AI-powered digital studio</div>
+        <h1>让好生意<br><em>拥有更好的数字形象。</em></h1>
+        <p class="lead">智创 Studio 专注于企业展示网站、品牌视觉与轻量数字化服务，让小企业也能拥有专业的线上形象。</p>
+        <div class="actions"><a class="button" href="#contact">聊聊你的项目 ↗</a><a class="textlink" href="#work">查看演示案例 ↓</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="网站设计示意图">
+        <div class="art-window">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="mock-top"></div>
+          <div class="mock-title">Build a clearer<br>digital presence.</div>
+          <div class="mock-copy"></div>
+          <div class="mock-copy" style="width:52%"></div>
+          <div class="mock-grid">
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">What we do</div>
+            <h2>小团队，也值得好设计。</h2>
+          </div>
+          <p>从第一张宣传图到完整品牌网站，提供轻量、务实、容易落地的数字化服务。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="number">01 / WEBSITE</div>
+            <h3>企业展示网站</h3>
+            <p>品牌介绍、服务展示、产品页面与移动端适配，让客户更容易了解你、联系你。</p><span class="tag">适合初创团队与门店</span>
+          </article>
+          <article class="card">
+            <div class="number">02 / VISUAL</div>
+            <h3>商品与营销视觉</h3>
+            <p>商品主图、活动海报、详情页视觉与社交媒体素材，统一品牌表达。</p><span class="tag">适合电商与小商家</span>
+          </article>
+          <article class="card">
+            <div class="number">03 / WORKFLOW</div>
+            <h3>轻量办公自动化</h3>
+            <p>整理重复表格任务、生成标准文案、搭建简单的信息处理流程。</p><span class="tag">按具体需求评估</span>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Selected concepts</div>
+            <h2>设计案例与演示。</h2>
+          </div>
+          <p>以下为自制概念样稿，用于展示设计方向，并非真实客户项目。</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="visual">
+              <div class="mini-site">
+                <div class="mini-line"></div>
+                <div class="mini-heading">把日常好物<br>介绍得更好。</div>
+                <div class="mini-blocks"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>生活方式品牌展示页</h3>
+              <p>概念项目 · 品牌介绍 / 商品展示 / 移动端布局</p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="visual alt">
+              <div class="mini-site">
+                <div class="mini-line"></div>
+                <div class="mini-heading">一杯好咖啡，<br>从这里开始。</div>
+                <div class="mini-blocks"><span style="background:#d7b995"></span><span
+                    style="background:#eadcc8"></span><span style="background:#c9d1bb"></span></div>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>精品咖啡店网站</h3>
+              <p>概念项目 · 门店介绍 / 菜单 / 联系信息</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Simple pricing</div>
+            <h2>清楚的起步价格。</h2>
+          </div>
+          <p>以下为试营业参考价，最终价格根据页面数量、素材准备情况和功能复杂度确认。</p>
+        </div>
+        <div class="pricing">
+          <article class="card price-card">
+            <div class="number">STARTER</div>
+            <h3>单页展示网站</h3>
+            <div class="price">¥999 <small>起</small></div>
+            <ul>
+              <li>单页响应式设计</li>
+              <li>基础品牌与服务介绍</li>
+              <li>联系入口</li>
+              <li>一次集中修改</li>
+            </ul>
+          </article>
+          <article class="card price-card featured">
+            <div class="number">POPULAR</div>
+            <h3>标准企业网站</h3>
+            <div class="price">¥1,999 <small>起</small></div>
+            <ul>
+              <li>最多 5 个页面</li>
+              <li>移动端适配</li>
+              <li>基础 SEO 信息</li>
+              <li>两次集中修改</li>
+            </ul>
+          </article>
+          <article class="card price-card">
+            <div class="number">VISUAL</div>
+            <h3>商品视觉套餐</h3>
+            <div class="price">¥499 <small>起</small></div>
+            <ul>
+              <li>商品卖点文案优化</li>
+              <li>基础宣传视觉设计</li>
+              <li>交付 PNG/JPG</li>
+              <li>具体数量按需求确认</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <div class="eyebrow">About the studio</div>
+          <h2>小而专注，<br>认真做好每个细节。</h2>
+        </div>
+        <div>
+          <p>智创 Studio 是一个专注于小微企业数字化展示与营销设计的独立工作室。我们结合网页设计、前端开发与 AI 辅助工作流，帮助客户用更轻量的方式建立专业线上形象。</p>
+          <p>每个项目从真实需求出发，先明确目标与交付范围，再进行设计和制作。我们重视沟通、可用性与按时交付。</p>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow" style="color:#d9f27c">Let's build something useful</div>
+            <h2>有个想法？我们可以从简单的一页开始。</h2>
+            <p>告诉我你的业务、目标和期望时间，我会回复初步建议与报价。</p>
+          </div><a class="button"
+            href="mailto:hello@example.com?subject=%E7%BD%91%E7%AB%99%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">发送项目需求 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 智创 Studio. 概念工作室模板。</span><span>设计 · 网站 · 数字化服务</span></footer>
+</body>
+
+</html>
